@@ -248,8 +248,6 @@ function validateInputs {
 
         local current_apps_array
         IFS=' ' read -r -a current_apps_array <<< "$apps"
-        echo "DEBUG TODO -> current_apps_array: ${current_apps_array[*]}"
-
 
         local found_all_keyword="false"
         local specific_apps_count=0
@@ -284,7 +282,6 @@ function validateInputs {
             logWithLevel "$INFO" "Expanded 'all' keyword to: $apps"
         fi
 
-        echo "DEBUG : Apps to process: $apps"
         if [[ " $apps " =~ " infra " ]]; then
             if [[ "$mode" == "deploy" ]]; then
                 # for mode = deploy ensure 'infra' is first app if present
@@ -296,7 +293,6 @@ function validateInputs {
                     apps=$(echo $apps | xargs) # trim any extra spaces
             fi  
         fi
-        echo "DEBUG Final apps to process order: $apps"
     fi
 
     if [[ -n "$debug" && "$debug" != "true" && "$debug" != "false" ]]; then
@@ -346,7 +342,6 @@ function validateInputs {
         exit 1
     fi
 
-    echo "TODO -> eliminate hardcoded defaults use only config.ini settings ????? "
     environment="${environment:-local}"
     debug="${debug:-false}"
     redeploy="${redeploy:-true}"
